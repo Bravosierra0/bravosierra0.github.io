@@ -18,6 +18,7 @@ Support and privacy landing pages for the b347 apps. Plain HTML and one styleshe
 | `_templates/` | Starting points for new pages. Jekyll does not publish folders that start with `_` |
 | `_tools/gen_a2.py` | Generator. Writes every page except `blank/` from the data in the file |
 | `404.html`, `blank/` | Error page and a separate page |
+| `_config.yml` | Jekyll settings. Keeps `README.md` and `check.zsh` off the published site |
 
 - All paths are absolute (`/site.css`), so every page works at any folder depth, the 404 page included.
 - No JavaScript. The blinking cursor is CSS and stops when the visitor has reduced motion turned on.

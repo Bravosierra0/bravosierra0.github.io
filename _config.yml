@@ -1,0 +1,2 @@
+# Jekyll (GitHub Pages) skips these repo files when it publishes the site.
+exclude: [README.md, check.zsh]

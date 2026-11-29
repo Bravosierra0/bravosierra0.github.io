@@ -15,7 +15,6 @@ Support and privacy landing pages for the b347 apps. Plain HTML and one styleshe
 | `site.css` | The only stylesheet. Dark by default, light from the system setting |
 | `avatar.svg` | Logo in the header |
 | `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `icon-512.png` | Browser and Home Screen icons |
-| `_templates/` | Starting points for new pages. Jekyll does not publish folders that start with `_` |
 | `_tools/gen_a2.py` | Generator. Writes every page except `blank/` from the data in the file |
 | `404.html`, `blank/` | Error page and a separate page |
 | `_config.yml` | Jekyll settings. Keeps `README.md` and `check.zsh` off the published site |

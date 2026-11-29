@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generator for the A2 design of b347.dev.
 
-Writes all pages (start page, support, privacy, site privacy, redirect stubs, 404, templates)
+Writes all pages (start page, support, privacy, site privacy, redirect stubs, 404)
 into the repo given as argv[1]. Run from the repo root:  python3 _tools/gen_a2.py .
 
 Warning: it overwrites the generated pages. Hand edits to those pages are lost on the next run.
@@ -293,16 +293,6 @@ for a in APPS:
     write(f'{a["slug"]}/privacy.html', privacy(a, c["privacy"]))
     write(f'{a["slug"]}.html', redirect(a["slug"]))
 
-# templates with placeholders, for adding an app by hand
-T = dict(slug="{{SLUG}}", name="{{NAME}}", tag="{{TAGLINE}}", devices="{{DEVICES}}", state="live", store="{{STORE_URL}}")
-write("_templates/support.html", support(T, [("{{QUESTION}}", "{{ANSWER}}"), ("Where is my data stored?", "{{DATA_ANSWER}}")]))
-write("_templates/privacy.html", privacy(T, [
-    ("Your data", "{{NAME}} collects no personal data. It has no account, no analytics, no ads and no tracking."),
-    ("Network requests", "{{NETWORK: which server, what is sent. Or: The app sends nothing over the network.}}"),
-    ("Third parties", "{{NAME}} shares no personal data with third parties. {{Name each service and what it receives.}}"),
-    ("Data on your device", "{{What the app stores locally, and how to remove it.}}"),
-]))
-write("_templates/index-row.html", "<!-- One app row for index.html, inside <div class=\"apps\">. Status: live / testflight / in dev. Store link: [ App Store ], [ TestFlight ] or <span class=\"store muted\">[ beta full ]</span>. -->\n" + row(T) + "\n")
 def not_found():
     return head("404 Not Found — b347.dev", "Page not found.", "https://b347.dev/") + f'''<main class="wrap" id="main">
   <header class="top">{BRAND}</header>
